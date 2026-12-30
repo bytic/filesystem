@@ -116,6 +116,11 @@ class FilesystemServiceProvider extends AbstractServiceProvider implements Boota
             return;
         }
 
+        // Without this constant there is no folder for the default disks
+        if (!defined('UPLOADS_PATH')) {
+            return;
+        }
+
         $urlUploads = defined('UPLOADS_URL') ? UPLOADS_URL : '';
 
         $config = new Config([
