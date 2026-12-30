@@ -15,7 +15,6 @@ use Nip\Container\ServiceProviders\Providers\BootableServiceProviderInterface;
  */
 class FilesystemServiceProvider extends AbstractServiceProvider implements BootableServiceProviderInterface
 {
-
     /**
      * @inheritdoc
      */
@@ -46,7 +45,7 @@ class FilesystemServiceProvider extends AbstractServiceProvider implements Boota
     protected function registerNativeFilesystem()
     {
         $this->getContainer()->share('files', function () {
-            return new Filesystem;
+            return new Filesystem();
         });
     }
 
@@ -63,8 +62,8 @@ class FilesystemServiceProvider extends AbstractServiceProvider implements Boota
         if ($defaultDriver) {
             $this->getContainer()->share('filesystem.disk', function () {
                 return app('filesystem')->disk($this->getDefaultDriver());
-        });
-}
+            });
+        }
 
         $cloudDriver = $this->getDefaultDriver();
         if ($cloudDriver) {
